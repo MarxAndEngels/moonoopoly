@@ -235,7 +235,7 @@ const togglePropertyInTrade = (cell) => {
 const inspectedProperty = ref(null);
 const propertyToBuy = ref(null);
 
-const activeDisplayCard = computed(() => propertyToBuy.value || inspectedProperty.value);
+const activeDisplayCard = computed(() => inspectedProperty.value || propertyToBuy.value);
 
 const handleCellClick = (cell) => {
   // Если открыт обмен, добавляем клетку в сделку вместо осмотра
@@ -437,6 +437,7 @@ if (currentStep.type === 'tax2') {
 
   if (currentStep.type === 'property' || currentStep.type === 'train') {
     if (!currentStep.owner) {
+      inspectedProperty.value = null; // добавить
       propertyToBuy.value = currentStep;
     } else if (currentStep.owner !== actor.id) {
       const owner = activePlayers.value.find(p => p.id === currentStep.owner);
@@ -1422,9 +1423,11 @@ const removeNotification = (id) => {
                         </button>
                         <div v-else-if="inspectedProperty.level < 5 && inspectedProperty.type != 'train'" class="monopoly-hint">Соберите монополию для улучшения</div>
                         <div v-if="inspectedProperty.level >= 5 && inspectedProperty.type != 'train'" class="max-level-badge">Максимальный уровень</div>
-                        <button @click="sellToBank(inspectedProperty)" class="sell-btn-alt">Продать за {{ inspectedProperty.sellPrice[inspectedProperty.level - 1] }}k</button>
+                        <button v-if="!propertyToBuy" @click="sellToBank(inspectedProperty)" class="sell-btn-alt">Продать за {{ inspectedProperty.sellPrice[inspectedProperty.level - 1] }}k</button>
                       </div>
-                      <button class="action-button close-btn" @click="closeInspect">Закрыть</button>
+                      <button class="action-button close-btn" @click="closeInspect">
+                        {{ propertyToBuy ? 'Вернуться к покупке' : 'Закрыть' }}
+                      </button>
                     </div>
                   </div>
                 </div>
