@@ -1423,7 +1423,7 @@ const removeNotification = (id) => {
                         </button>
                         <div v-else-if="inspectedProperty.level < 5 && inspectedProperty.type != 'train'" class="monopoly-hint">Соберите монополию для улучшения</div>
                         <div v-if="inspectedProperty.level >= 5 && inspectedProperty.type != 'train'" class="max-level-badge">Максимальный уровень</div>
-                        <button v-if="!propertyToBuy" @click="sellToBank(inspectedProperty)" class="sell-btn-alt">Продать за {{ inspectedProperty.sellPrice[inspectedProperty.level - 1] }}k</button>
+                        <button @click="sellToBank(inspectedProperty)" class="sell-btn-alt">Продать за {{ inspectedProperty.sellPrice[inspectedProperty.level - 1] }}k</button>
                       </div>
                       <button class="action-button close-btn" @click="closeInspect">
                         {{ propertyToBuy ? 'Вернуться к покупке' : 'Закрыть' }}
