@@ -1405,7 +1405,7 @@ const removeNotification = (id) => {
                   </div>
 
                   <div class="buy-actions-wrapper">
-                    <div v-if="propertyToBuy" class="buy-actions">
+                    <div v-if="propertyToBuy && !inspectedProperty" class="buy-actions">
                       <button class="buy-btn" @click="buyProperty">Купить</button>
                       <button class="skip-btn" @click="skipBuy">Пропустить</button>
                     </div>
