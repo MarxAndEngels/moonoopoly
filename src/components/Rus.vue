@@ -1552,7 +1552,7 @@ const removeNotification = (id) => {
 .fade-leave-to { opacity: 0; transform: scale(0.5); }
 
 .tokens-layer { position: absolute; inset: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; z-index: 20; }
-.player-token { width: 16px; height: 16px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+.player-token { width: 18px; height: 18px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
 
 .center-area { grid-column: 2 / 11; grid-row: 2 / 11; background: #2c2f33; display: flex; flex-direction: column; padding: 20px; justify-content: space-between; position: relative; }
 .turn-card { position: relative; background: white; padding: 20px; border-radius: 10px; text-align: center; }
